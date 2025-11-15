@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Живой сайт — Настроение и Время суток</title>
+  <meta name="description" content="Интерактивный сайт, который меняется по времени суток и настроению пользователя. Адаптивный дизайн, плавные анимации и режимы атмосферы." />
+
+  <link rel="stylesheet" href="styles.css" />
+
+
+</head>
+<body data-time="auto" data-mood="calm">
+ 
+  <header class="site-header" role="banner">
+    <div class="container header-inner">
+      <a class="logo" href="#hero" aria-label="Главная — Живой сайт">ЖивойСайт</a>
+
+      <nav class="main-nav" role="navigation" aria-label="Главное меню">
+        <ul>
+          <li><a href="#hero">Главная</a></li>
+          <li><a href="#about">O проекте</a></li>
+          <li><a href="#gallery">Атмосферы</a></li>
+          <li><a href="#contact">Контакты</a></li>
+        </ul>
+      </nav>
+
+      <!-- Интерактивные элементы управления -->
+      <div class="controls" aria-hidden="false">
+        <!-- Переключатель времени суток -->
+        <div class="control time-control" role="group" aria-label="Время суток">
+          <button class="time-btn" data-time="auto" aria-pressed="true" title="Автоматически (по времени устройства)">Auto</button>
+          <button class="time-btn" data-time="morning" aria-pressed="false">Утро</button>
+          <button class="time-btn" data-time="day" aria-pressed="false">День</button>
+          <button class="time-btn" data-time="evening" aria-pressed="false">Вечер</button>
+          <button class="time-btn" data-time="night" aria-pressed="false">Ночь</button>
+        </div>
+
+        <!-- Переключатель настроения -->
+        <div class="control mood-control" role="radiogroup" aria-label="Настроение сайта">
+          <button class="mood-btn" data-mood="calm" aria-checked="true" aria-pressed="true">Умиротворённый</button>
+          <button class="mood-btn" data-mood="energetic" aria-checked="false" aria-pressed="false">Энергичный</button>
+          <button class="mood-btn" data-mood="mysterious" aria-checked="false" aria-pressed="false">Загадочный</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- HERO: первая видимая секция -->
+  <main>
+    <section id="hero" class="hero-section" role="region" aria-labelledby="hero-title">
+      <div class="container hero-grid">
+        <div class="hero-text">
+          <h1 id="hero-title">Сайт с настроением и ритмом</h1>
+          <p class="lead">Он живёт: меняется с временем суток и подстраивается под ваше настроение. Попробуйте переключить режимы — почувствуйте как меняются цвета, фон и анимации.</p>
+
+          <div class="hero-actions">
+            <a class="btn-primary" href="#gallery">Посмотреть атмосферы</a>
+            <button class="btn-ghost" id="surpriseBtn">Удиви меня</button>
+          </div>
+        </div>
+
+        <div class="hero-media" aria-hidden="false">
+       
+          <img
+           class="scene-image"
+             alt="Демонстрация атмосферы"
+            src="assets/placeholder-day.jpg"
+            data-src-morning="assets/hero-morning.jpg"
+            data-src-day="assets/hero-day.jpg"
+            data-src-evening="assets/hero-evening.jpg"
+            data-src-night="assets/hero-night.jpg"
+          />
+        </div>
+      </div>
+    </section>
+
+    <!-- ABOUT / Концепция -->
+    <section id="about" class="about-section" role="region" aria-labelledby="about-title">
+      <div class="container">
+        <h2 id="about-title">Концепция</h2>
+        <p>Этот проект — демонстрация возможностей современного фронтенда: адаптивность, CSS-переменные, медиа-запросы, анимации и микровзаимодействия. Сайт имеет несколько «характеров», которые влияют на цветовую гамму, шрифты, тени и скорость анимаций.</p>
+
+        <div class="features-grid">
+          <article class="feature">
+            <h3>Динамическая тема</h3>
+            <p>Автоматическое или ручное переключение времени суток — меняет изображения, цвета и контраст.</p>
+          </article>
+
+          <article class="feature">
+            <h3>Настроение</h3>
+            <p>Выберите настроение — сайт адаптируется: шрифты, анимации, звук (по желанию).</p>
+          </article>
+
+          <article class="feature">
+            <h3>Адаптивность</h3>
+            <p>Минималистичный интерфейс на телефоне, расширенный — на десктопе. CSS Grid + Flexbox + медиазапросы.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- GALLERY / Атмосферы -->
+    <section id="gallery" class="gallery-section" role="region" aria-labelledby="gallery-title">
+      <div class="container">
+        <h2 id="gallery-title">Атмосферы</h2>
+        <p>Ниже — набор карточек, которые демонстрируют, как может меняться сайт: цвета, фоновые изображения и анимации.</p>
+
+        <div class="atmospheres-grid">
+          <!-- Каждая карточка содержит data-атрибуты для разных состояний -->
+          <figure class="atmo-card" data-mood="calm" data-time="morning">
+            <img alt="Умиротворённое утро" src="assets/atmo-calm-morning.jpg" />
+            <figcaption>
+              <strong>Умиротворённый — Утро</strong>
+              <p>Мягкие пастельные тона и медленные переходы.</p>
+            </figcaption>
+          </figure>
+
+          <figure class="atmo-card" data-mood="energetic" data-time="day">
+            <img alt="Энергичный день" src="assets/atmo-energetic-day.jpg" />
+            <figcaption>
+              <strong>Энергичный — День</strong>
+              <p>Яркие цветовые акценты и быстрые анимации.</p>
+            </figcaption>
+          </figure>
+
+          <figure class="atmo-card" data-mood="mysterious" data-time="night">
+            <img alt="Загадочная ночь" src="assets/atmo-mystery-night.jpg" />
+            <figcaption>
+              <strong>Загадочная — Ночь</strong>
+              <p>Тёмные фоны, неоновое свечение и медленный парящий эффект.</p>
+            </figcaption>
+          </figure>
+        </div>       
+     </div>
+    </section>
+
+    <!-- CONTACT / Форма обратной связи -->
+    <section id="contact" class="contact-section" role="region" aria-labelledby="contact-title">
+      <div class="container">
+        <h2 id="contact-title">Контакты</h2>
+        <p>Если хотите — присылайте идеи настроений или изображения. Можно подключить звук и micro-interactions по запросу.</p>
+
+        <form class="contact-form" action="#" method="post" novalidate>
+          <label for="name">Имя</label>
+          <input id="name" name="name" type="text" required />
+
+          <label for="email">Email</label>
+          <input id="email" name="email" type="email" required />
+
+          <label for="message">Сообщение</label>
+          <textarea id="message" name="message" rows="4" required></textarea>
+
+          <div class="form-actions">
+            <button type="submit" class="btn-primary">Отправить</button>
+            <button type="reset" class="btn-ghost">Очистить</button>
+          </div>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer" role="contentinfo">
+    <div class="container footer-inner">
+      <p>© <span id="year"></span> ЖивойСайт — демо проект. Сделано с ♥</p>
+      <div class="socials" aria-hidden="false">
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js" defer></script>
+</body>
+</html>
